@@ -1,0 +1,330 @@
+{
+  "drive_info": {
+    "model": "Danfoss VLT HVAC Drive FC102",
+    "description": "HVAC Variable Frequency Drive",
+    "modbus_unit_id": 1
+  },
+  "status_registers": {
+    "status_word": {
+      "parameter": "6-10",
+      "register": 610,
+      "description": "Status Word (STW)",
+      "type": "uint16",
+      "format": "hex",
+      "bits": {
+        "0": "Ready",
+        "1": "Operation Enabled", 
+        "2": "Fault Present",
+        "3": "Warning Present",
+        "4": "Drive Running",
+        "5": "Direction",
+        "6": "Voltage Warning",
+        "7": "Current Limit",
+        "8": "Thermal Warning",
+        "9": "Reserved",
+        "10": "Local Operation",
+        "11": "Reserved",
+        "12": "Reserved", 
+        "13": "Reserved",
+        "14": "Reserved",
+        "15": "Reserved"
+      }
+    },
+    "control_word": {
+      "parameter": "6-11", 
+      "register": 611,
+      "description": "Control Word (CTW)",
+      "type": "uint16",
+      "format": "hex",
+      "bits": {
+        "0": "Start (1) / Stop (0)",
+        "1": "Coast Stop",
+        "2": "Quick Stop", 
+        "3": "Hold Output Frequency",
+        "4": "Ramp Stop",
+        "5": "Reserved",
+        "6": "Reserved",
+        "7": "Reserved",
+        "8": "Reserved",
+        "9": "Reserved", 
+        "10": "Reset Fault",
+        "11": "Reserved",
+        "12": "Reserved",
+        "13": "Reserved",
+        "14": "Control via Bus",
+        "15": "Reserved"
+      }
+    }
+  },
+  "operational_registers": {
+    "control_site": {
+      "parameter": "8-01",
+      "register": 801,
+      "description": "Control Site Selection", 
+      "type": "uint16",
+      "values": {
+        "0": "Hand/Auto",
+        "1": "Serial Bus (Modbus)",
+        "2": "Digital Inputs"
+      }
+    },
+    "control_profile": {
+      "parameter": "8-10",
+      "register": 810,
+      "description": "Control Word Profile",
+      "type": "uint16", 
+      "values": {
+        "0": "FC Profile",
+        "1": "Process Profile"
+      }
+    },
+    "reference_frequency": {
+      "parameter": "3-41",
+      "register": 341,
+      "description": "Reference Frequency",
+      "type": "uint16",
+      "unit": "Hz",
+      "scale": 0.01,
+      "min": 0,
+      "max": 6000
+    },
+    "min_frequency": {
+      "parameter": "4-12", 
+      "register": 412,
+      "description": "Motor Speed Low Limit",
+      "type": "uint16",
+      "unit": "Hz", 
+      "scale": 0.01,
+      "min": 0,
+      "max": 6000
+    },
+    "max_frequency": {
+      "parameter": "4-13",
+      "register": 413, 
+      "description": "Motor Speed High Limit",
+      "type": "uint16",
+      "unit": "Hz",
+      "scale": 0.01,
+      "min": 0,
+      "max": 6000
+    },
+    "ramp_up_time": {
+      "parameter": "3-41",
+      "register": 341,
+      "description": "Ramp Up Time",
+      "type": "uint16",
+      "unit": "s",
+      "scale": 0.1,
+      "min": 0,
+      "max": 3600
+    },
+    "ramp_down_time": {
+      "parameter": "3-42", 
+      "register": 342,
+      "description": "Ramp Down Time",
+      "type": "uint16",
+      "unit": "s",
+      "scale": 0.1,
+      "min": 0,
+      "max": 3600
+    }
+  },
+  "read_only_registers": {
+    "actual_frequency": {
+      "parameter": "16-00",
+      "register": 1600,
+      "description": "Actual Output Frequency",
+      "type": "uint16", 
+      "unit": "Hz",
+      "scale": 0.01,
+      "readonly": true
+    },
+    "motor_current": {
+      "parameter": "16-01",
+      "register": 1601,
+      "description": "Motor Current",
+      "type": "uint16",
+      "unit": "A", 
+      "scale": 0.01,
+      "readonly": true
+    },
+    "motor_voltage": {
+      "parameter": "16-02",
+      "register": 1602,
+      "description": "Motor Voltage",
+      "type": "uint16",
+      "unit": "V",
+      "scale": 0.1,
+      "readonly": true
+    },
+    "dc_voltage": {
+      "parameter": "16-05",
+      "register": 1605,
+      "description": "DC Link Voltage", 
+      "type": "uint16",
+      "unit": "V",
+      "scale": 1,
+      "readonly": true
+    },
+    "inverter_temperature": {
+      "parameter": "16-06",
+      "register": 1606,
+      "description": "Inverter Temperature",
+      "type": "uint16",
+      "unit": "°C",
+      "scale": 0.1,
+      "readonly": true
+    },
+    "power_input": {
+      "parameter": "16-08",
+      "register": 1608,
+      "description": "Power Input",
+      "type": "uint16",
+      "unit": "kW",
+      "scale": 0.01,
+      "readonly": true
+    },
+    "power_output": {
+      "parameter": "16-09", 
+      "register": 1609,
+      "description": "Power Output",
+      "type": "uint16",
+      "unit": "kW",
+      "scale": 0.01,
+      "readonly": true
+    },
+    "motor_torque": {
+      "parameter": "16-14",
+      "register": 1614,
+      "description": "Motor Torque",
+      "type": "uint16",
+      "unit": "%",
+      "scale": 0.1,
+      "readonly": true
+    },
+    "alarm_code": {
+      "parameter": "16-92",
+      "register": 1692,
+      "description": "Current Alarm Code",
+      "type": "uint16",
+      "readonly": true
+    }
+  },
+  "modbus_settings": {
+    "tcp": {
+      "default_port": 502,
+      "timeout": 3.0,
+      "retries": 3
+    },
+    "rtu": {
+      "default_baudrate": 9600,
+      "default_parity": "E",
+      "default_databits": 8,
+      "default_stopbits": 1,
+      "timeout": 3.0,
+      "retries": 3
+    }
+  },
+  "control_sequences": {
+    "start_drive": {
+      "description": "Standard drive start sequence",
+      "steps": [
+        {
+          "action": "write_register",
+          "register": 801,
+          "value": 1,
+          "description": "Set control site to serial bus"
+        },
+        {
+          "action": "write_register", 
+          "register": 611,
+          "value": 17409,
+          "description": "Send start CTW (0x4401: Start + Reset + Bus Control)"
+        }
+      ]
+    },
+    "stop_drive": {
+      "description": "Standard drive stop sequence",
+      "steps": [
+        {
+          "action": "write_register",
+          "register": 611, 
+          "value": 17408,
+          "description": "Send stop CTW (0x4400: Bus Control only)"
+        }
+      ]
+    },
+    "emergency_stop": {
+      "description": "Emergency stop sequence",
+      "steps": [
+        {
+          "action": "write_register",
+          "register": 611,
+          "value": 17412,
+          "description": "Send emergency stop CTW (0x4404: Quick Stop + Bus Control)"
+        }
+      ]
+    },
+    "reset_fault": {
+      "description": "Fault reset sequence", 
+      "steps": [
+        {
+          "action": "write_register",
+          "register": 611,
+          "value": 17408,
+          "description": "Clear reset bit first"
+        },
+        {
+          "action": "delay",
+          "duration": 0.1,
+          "description": "Wait 100ms"
+        },
+        {
+          "action": "write_register",
+          "register": 611,
+          "value": 18432,
+          "description": "Set reset bit (0x4800: Reset + Bus Control)"
+        }
+      ]
+    }
+  },
+  "alarm_codes": {
+    "0": "No Alarm",
+    "1": "10V Low",
+    "2": "Live Zero Error",
+    "3": "No Motor",
+    "4": "Motor Temperature High",
+    "5": "Motor Thermistor",
+    "6": "Motor Phase U",
+    "7": "Motor Phase V",
+    "8": "Motor Phase W",
+    "9": "Inverter Overload",
+    "10": "Motor Overload",
+    "11": "Heatsink Temp High",
+    "12": "Heatsink Temp Low",
+    "13": "Electronics Temp High",
+    "14": "Temperature Sensor",
+    "15": "Overcurrent",
+    "16": "Overvoltage DC",
+    "17": "Undervoltage DC",
+    "18": "Mains Loss",
+    "19": "Mains Phase Imbalance",
+    "20": "Mains Failure",
+    "30": "Parameter Corrupt",
+    "31": "Torque Limit",
+    "32": "Current Limit",
+    "33": "Speed Limit",
+    "34": "Position Limit",
+    "35": "Power Limit",
+    "50": "Fieldbus Error",
+    "51": "Serial Communication",
+    "52": "Option Error",
+    "60": "Brake Resistor",
+    "61": "Brake Check",
+    "62": "Brake Error",
+    "70": "Safe Stop",
+    "71": "Safe Stop Timeout",
+    "80": "External Fault",
+    "90": "Service Required"
+  }
+}
